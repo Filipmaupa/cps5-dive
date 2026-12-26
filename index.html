@@ -65,7 +65,7 @@ button:focus-visible { outline:2px solid var(--yellow); outline-offset:2px; }
 #pins button { position:absolute; width:44px; height:44px; margin:-22px; display:grid; place-items:center; font-weight:700; font-size:17px; color:#fff; text-shadow:0 0 4px #04222b,0 0 2px #04222b; } #pins .found::before { content:""; width:13px; height:13px; border-radius:50%; background:var(--yellow); border:2px solid #0a2d36; } #pins .sel::after { content:""; position:absolute; width:30px; height:30px; border-radius:50%; border:2px solid #fff; }
 #me { position:absolute; width:0; height:0; border:8px solid transparent; border-top-width:0; border-bottom:19px solid var(--red); filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff); pointer-events:none; }
 #info { min-height:66px; margin-top:10px; display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:560px; } #info .solid { flex:none; } #info p { font-size:15.5px; text-wrap:pretty; }
-#map ul { list-style:none; padding:0; margin:4px 0 16px; columns:2; column-gap:16px; } #map li { break-inside:avoid; font-size:15.5px; min-height:32px; line-height:32px; } #map li button { min-height:44px; line-height:1.2; text-align:left; width:100%; } #list li { min-height:44px; } .un { color:#8fb1b6; }
+#map ul { list-style:none; padding:0; margin:4px 0 16px; columns:2; column-gap:16px; } #map li { break-inside:avoid; font-size:15.5px; min-height:32px; line-height:32px; } #map li button { min-height:44px; line-height:1.2; text-align:left; width:100%; } #list li { min-height:44px; } .un, #gfx { color:#8fb1b6; } #gfx { font-size:13px; margin:2px 0 10px; }
 .opts { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 10px; } .opts button { min-height:44px; padding:8px 14px; border-radius:8px; border:1px solid var(--line); font-size:15px; } .opts [aria-pressed=true] { background:#e8f3f2; color:var(--sea2); border-color:transparent; } .opts [aria-pressed]::after { content:" off"; } .opts [aria-pressed=true]::after { content:" on"; } #bestT { font-size:15px; margin-bottom:4px; }
 .fov { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:12px; max-width:440px; padding:6px 14px 2px; margin:0 -14px; border-radius:10px; font-size:15.5px; } .fov b { font-weight:600; font-variant-numeric:tabular-nums; }
 .fov input { grid-column:1 / -1; -webkit-appearance:none; appearance:none; width:100%; height:44px; margin:0; background:none; cursor:pointer; touch-action:pan-y; } .fov input:focus-visible { outline:2px solid var(--yellow); outline-offset:-4px; border-radius:8px; }
@@ -115,7 +115,7 @@ claude-share { --claude-color:var(--ink); --claude-background:transparent; --cla
       <div class="fov"><label for="fPov">Field of view, drone camera</label><b id="fPovN"></b><input id="fPov" type="range" min="45" max="115" step="1"></div>
       <div class="fov"><label for="fOut">Field of view, behind the drone</label><b id="fOutN"></b><input id="fOut" type="range" min="40" max="100" step="1"></div>
       <button id="oFov" hidden>Back to the normal field of view</button>
-      <div class="opts"><button id="oQuit" hidden>Stop the time trial</button><button id="oSnd">Sound</button><button id="oTeth">Tether</button><button id="oInv">Inverted tilt</button><button id="oFull" aria-pressed="false" hidden>Full screen</button><button id="oSide" aria-pressed="false" hidden>Turned sideways</button><button id="oBare">Hide the buttons</button><button id="oReset">Start over</button><claude-share></claude-share></div>
+      <div class="opts"><button id="oQuit" hidden>Stop the time trial</button><button id="oSnd">Sound</button><button id="oTeth">Tether</button><button id="oInv">Inverted tilt</button><button id="oFull" aria-pressed="false" hidden>Full screen</button><button id="oSide" aria-pressed="false" hidden>Turned sideways</button><button id="oPlain">Simple sunlight</button><button id="oBare">Hide the buttons</button><button id="oReset">Start over</button><claude-share></claude-share></div><p id="gfx"></p>
       <p id="boxed2" class="tip" hidden>Want it without borders? Turn on the rotation lock while the phone is upright, then switch on "Turned sideways" here.</p>
       <h3 id="hP"></h3><p id="nP" class="un">Nothing yet. Start with the closest question mark.</p><ul id="list"></ul>
       <h3 id="hA"></h3><p id="nA" class="un">None yet. Most of them are around the reef and the ship.</p><ul id="animals"></ul>
@@ -214,7 +214,7 @@ const WATERS = {
 };
 // Uniforms shared by every material in the water
 const U = {
-  uT: { value: 0 }, uCaus: { value: null }, uKd: { value: V3(...WATERS.coast.k) }, uC: { value: V3(...WATERS.coast.c) }, uL0: { value: V3(...WATERS.coast.L) },
+  uT: { value: 0 }, uCaus: { value: null }, uCk: { value: 1 }, uKd: { value: V3(...WATERS.coast.k) }, uC: { value: V3(...WATERS.coast.c) }, uL0: { value: V3(...WATERS.coast.L) },
   uSunD: { value: V3(.36, .86, .30).normalize() }, uSunE: { value: V3(2.35, 2.15, 1.85) }, uSky: { value: 1 }, uSkyCam: { value: 1 },
   uLay: { value: null }, uDrone: { value: V3() }, uGP: { value: [...Array(4)].map(() => new T.Vector4(0, -999, 0, 1)) }, uGC: { value: [...Array(4)].map(() => V3()) },
   uLampP: { value: V3() }, uLampD: { value: V3(0, 0, -1) }, uLampR: { value: V3(1, 0, 0) }, uLampI: { value: 0 }, uBounce: { value: .015 },
@@ -225,13 +225,13 @@ const waveH = (x, z, t = U.uT.value) => { let y = 0; for (const w of SWELL) y +=
 const GLSL_SWELL = `float swell(vec2 p, float lo){ float y=0.; ${SWELL.map((w, i) => `y+=${w[2].toFixed(4)}*sin(${w[0].toFixed(4)}*p.x+${w[1].toFixed(4)}*p.y-${w[3].toFixed(4)}*uT+${w[4].toFixed(2)})${i > 1 ? '*lo' : ''};`).join('')} return y; }
 vec2 swellG(vec2 p, float lo){ vec2 g=vec2(0.); float c; ${SWELL.map((w, i) => `c=${w[2].toFixed(4)}*cos(${w[0].toFixed(4)}*p.x+${w[1].toFixed(4)}*p.y-${w[3].toFixed(4)}*uT+${w[4].toFixed(2)})${i > 1 ? '*lo' : ''}; g+=c*vec2(${w[0].toFixed(4)},${w[1].toFixed(4)});`).join('')} return g; }`;
 const GLSL_WATER = /* glsl */`
-uniform float uT; uniform sampler2D uCaus; uniform vec3 uKd, uC, uL0, uSunD, uSunE;
+uniform float uT, uCk; uniform sampler2D uCaus; uniform vec3 uKd, uC, uL0, uSunD, uSunE;
 vec3 uwDay(float y){ return exp(-uKd*max(0.,-y)); }
 // Real caustics, computed once per frame and projected along the sun
 float uwCaus(vec3 p){
   vec2 q = p.xz + uSunD.xz/uSunD.y*max(0.,-p.y);
   float lod = clamp(-p.y*.075,0.,4.5);
-  float a = textureLod(uCaus, q*.17, lod).r, b = textureLod(uCaus, mat2(.8,-.6,.6,.8)*q*.117+.37, lod).r;
+  float a = textureLod(uCaus, q*.17, lod).r*uCk, b = textureLod(uCaus, mat2(.8,-.6,.6,.8)*q*.117+.37, lod).r*uCk;
   return mix(a*b, (a+b)*.5, .45);
 }
 vec3 uwAmb(vec3 p, float up){ return uwDay(p.y)*(uL0*2.6+vec3(.30,.34,.36))*(.30+.70*(up*.5+.5)); }
@@ -273,6 +273,33 @@ const causScene = new T.Scene();
   const q = new T.Mesh(g, m); q.frustumCulled = false; causScene.add(q);
 }
 
+// Some graphics chips draw that grid wrong (seen on a PowerVR GM9446: shards of light on the floor, everything flashing white).
+// So the first picture is compared with the same thing worked out in plain JavaScript. If it's off, the pattern comes from a short loop worked out here instead.
+const plainCaus = { on: false, why: '', gpu: '', score: null, SEC: 5, K: 36, N: 128, TOP: 6, f: null, tex: null, last: -1 };
+// One moment of the pattern on an n x n tile, from rays x rays sun rays. w: the speed of every wave, t: seconds
+function causTile(out, n, rays, w, t) {
+  const gx = new Float32Array(rays * rays), gz = new Float32Array(rays * rays), tab = new Float32Array(rays);
+  WAVES.forEach(([kx, kz, a, , f], q) => { for (let i = 0; i < rays; i++) tab[i] = Math.cos(i / rays * TAU - t * w[q] + f) * TAU * a * .036; const wrap = v => ((v % rays) + rays) % rays, sx = wrap(kx); for (let j = 0, k = 0; j < rays; j++) { let p = wrap(kz * j); for (let i = 0; i < rays; i++, k++) { const c = tab[p]; gx[k] += kx * c; gz[k] += kz * c; if ((p += sx) >= rays) p -= rays; } } });
+  out.fill(0); const s = n / rays, e = s * s; for (let j = 0, k = 0; j < rays; j++) for (let i = 0; i < rays; i++, k++) { let x = i * s - gx[k] * n, y = j * s - gz[k] * n; x = ((x % n) + n) % n; y = ((y % n) + n) % n; const x0 = x | 0, y0 = y | 0, u = x - x0, v = y - y0, x1 = x0 + 1 === n ? 0 : x0 + 1, y1 = (y0 + 1 === n ? 0 : y0 + 1) * n, r0 = y0 * n; out[r0 + x0] += e * (1 - u) * (1 - v); out[r0 + x1] += e * u * (1 - v); out[y1 + x0] += e * (1 - u) * v; out[y1 + x1] += e * u * v; } return out;
+}
+function plainCausOn(why) {
+  const o = plainCaus; if (o.on) return; o.on = true; o.why = why; const { K, N, SEC, TOP } = o, w = WAVES.map(q => Math.max(1, Math.round(q[3] * SEC / TAU)) * TAU / SEC), a = new Float32Array(N * N); o.f = [];
+  for (let k = 0; k < K; k++) { causTile(a, N, N * 2, w, k / K * SEC); const b = new Uint8Array(N * N); for (let i = 0; i < b.length; i++) b[i] = Math.min(255, a[i] / TOP * 255 + .5); o.f.push(b); }
+  const t = o.tex = new T.DataTexture(new Uint8Array(N * N), N, N, T.RedFormat, T.UnsignedByteType); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.unpackAlignment = 1; plainCausUp(); U.uCaus.value = t; U.uCk.value = TOP;
+}
+function plainCausOff() { const o = plainCaus; if (!o.on || o.why !== 'setting') return; o.on = false; o.tex.dispose(); U.uCaus.value = rtCaus.texture; U.uCk.value = 1; drawCaus(); }
+function plainCausUp() { const o = plainCaus, x = (U.uT.value / o.SEC % 1) * o.K, i = Math.floor(x) % o.K, a = o.f[i], b = o.f[(i + 1) % o.K], f = Math.round((x - Math.floor(x)) * 256), d = o.tex.image.data; for (let k = 0; k < d.length; k++) d[k] = a[k] + ((b[k] - a[k]) * f >> 8); o.tex.needsUpdate = true; }
+const gfxText = () => { const g = plainCaus.gpu, q = /^ANGLE \(([^,]*), (.*)\)$/.exec(g), n = (q ? q[2] : g).replace(/, (OpenGL|Unspecified|Metal|D3D|Vulkan|or similar).*$/i, '').replace(/^ANGLE Metal Renderer: /, '').slice(0, 60); return `Graphics: ${n || 'unknown'}, ${pace.m ? `${Math.round(1000 / pace.m)} pictures a second, ` : ''}sharpness ${Math.round(view.scale * 100)}%${plainCaus.on ? ', simple sunlight' : ''}`; };
+function drawCaus() { if (plainCaus.on) return plainCausUp(); gl.setRenderTarget(rtCaus); gl.clear(); gl.render(causScene, fsCam); }
+// Compares the graphics chip's pattern with ours on 32 x 32 fields, at a few moments
+function checkCaus() {
+  const o = plainCaus; try { const c = gl.getContext(), x = c.getExtension('WEBGL_debug_renderer_info'); o.gpu = String(c.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : c.RENDERER)); } catch { /* it stays unknown */ }
+  if (/PowerVR/i.test(o.gpu)) return plainCausOn('chip');
+  const n = 32, rt = new T.WebGLRenderTarget(n, n, { depthBuffer: false }), buf = new Uint8Array(n * n * 4), ref = new Float32Array(128 * 128), m = pass('varying vec2 vUv; uniform sampler2D uCaus; void main(){ gl_FragColor=vec4(vec3(textureLod(uCaus,vUv,3.).r/4.),1.); }', { uCaus: U.uCaus }), t0 = U.uT.value; let worst = 1;
+  try { for (const t of [0, 2.3, 47]) { U.uT.value = t; drawCaus(); run(m, rt); gl.readRenderTargetPixels(rt, 0, 0, n, n, buf); causTile(ref, 128, 256, WAVES.map(w => w[3]), t); let sa = 0, sb = 0, aa = 0, bb = 0, ab = 0; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let b = 0; for (let v = 0; v < 4; v++) for (let u = 0; u < 4; u++) b += ref[(j * 4 + v) * 128 + i * 4 + u] / 16; const a = buf[(j * n + i) * 4] / 255 * 4; sa += a; sb += b; aa += a * a; bb += b * b; ab += a * b; } const N = n * n, cor = (ab - sa * sb / N) / Math.sqrt(Math.max(1e-9, (aa - sa * sa / N) * (bb - sb * sb / N))); worst = Math.min(worst, Math.abs(sa / sb - 1) < .25 ? cor : 0); } } catch { worst = 1; }
+  U.uT.value = t0; gl.setRenderTarget(null); rt.dispose(); m.dispose(); o.score = worst; if (!(worst > .6)) plainCausOn('check');
+}
+
 // --- Dust in the water: a box of cells around the drone, filled in 10d_dust.js. A second small texture makes it look billowy ---
 const DUN = [48, 20, 48], DUS = .6, dustTex = new T.Data3DTexture(new Uint8Array(DUN[0] * DUN[1] * DUN[2]), ...DUN), dustNoise = (() => { const n = 32, a = new Uint8Array(n * n * n), g = new Float32Array(n * n * n), r = rng(61); const v = [8, 16].map(c => ({ c, t: Float32Array.from({ length: c * c * c }, () => r()) })); for (let z = 0, k = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++, k++) { let s = 0; v.forEach(({ c, t }, o) => { const q = [x, y, z].map(i => i * c / n), f = q.map(i => { const u = i % 1; return u * u * (3 - 2 * u); }), p = q.map(Math.floor); let m = 0; for (let i = 0; i < 8; i++) { const w = (i & 1 ? f[0] : 1 - f[0]) * (i & 2 ? f[1] : 1 - f[1]) * (i & 4 ? f[2] : 1 - f[2]); m += w * t[(p[0] + (i & 1)) % c + c * ((p[1] + (i >> 1 & 1)) % c + c * ((p[2] + (i >> 2)) % c))]; } s += m * (o ? .4 : .6); }); a[k] = clamp((s - .5) * 1.7 + .5) * 255; } return new T.Data3DTexture(a, n, n, n); })();
 for (const t of [dustTex, dustNoise]) { t.format = T.RedFormat; t.type = T.UnsignedByteType; t.minFilter = t.magFilter = T.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; } dustNoise.wrapS = dustNoise.wrapT = dustNoise.wrapR = T.RepeatWrapping;
@@ -294,7 +321,7 @@ void main(){
     float f=(float(i)+ign)/float(N); float s=dist*f*f; float ds=s-prev; prev=s;
     vec3 p=uCam+rd*s; if(p.y>-.02) break; vec3 tr=exp(-uC*s);
     vec2 q=p.xz+uSunD.xz/uSunD.y*(-p.y);
-    float ca=textureLod(uCaus,q*.075,1.6).r*textureLod(uCaus,q*.031+.2,2.).r;
+    float ca=textureLod(uCaus,q*.075,1.6).r*textureLod(uCaus,q*.031+.2,2.).r*uCk*uCk;
     sum+=uwDay(p.y)*tr*uL0*uC*ph*max(ca-.72,0.)*uShaft*clamp(1.15+p.y*.021,0.,1.)*sky*ds*T;
     if(uLampI>0.){ float b=lampCone(p,uLampP+uLampR*.08)+lampCone(p,uLampP-uLampR*.08); sum+=b*uLampI*exp(-uC*(s+length(p-uLampP)))*vec3(.62,.95,1.)*ds*.00065*T; }
     if(uDon>0.){ vec3 g=(p-uDo)*uDi; float dn=all(lessThan(abs(g-.5),vec3(.5)))?texture(uDu,g).r:0.; if(dn>.004){ // dust: it hides what is behind it and lights up in the headlights
@@ -376,7 +403,7 @@ function edgeColour() {
 let frameNo = 0;
 function draw() {
   frameNo++; gl.info.reset();
-  if (frameNo % 2 || frameNo < 4) { gl.setRenderTarget(rtCaus); gl.clear(); gl.render(causScene, fsCam); }
+  if (frameNo % 2 || frameNo < 4) drawCaus();
   cam.updateMatrixWorld();
   const e = cam.matrixWorld.elements, th = Math.tan(cam.fov * Math.PI / 360);
   camU.uRX.value.set(e[0], e[1], e[2]).multiplyScalar(th * cam.aspect); camU.uRY.value.set(e[4], e[5], e[6]).multiplyScalar(th); camU.uRZ.value.set(-e[8], -e[9], -e[10]); camU.uCam.value.setFromMatrixPosition(cam.matrixWorld);
@@ -2208,7 +2235,7 @@ sfx.start = () => {
 sfx.set = on => { sfx.on = on; if (sfx.out) sfx.out.gain.setTargetAtTime(on ? .8 : 0, sfx.ctx.currentTime, .05); };
 // ---------- Saved progress, controls and the screens ----------
 const $ = id => document.getElementById(id), KEY = 'cps5dive';
-const save = { found: [], best: 0, lost: 0, mine: [], pov: false, snd: true, teth: true, inv: false, fovPov: 0, fovOut: 0, full: false, side: false, oil: false, deep: 0 }; // fovPov and fovOut: degrees added to the normal field of view
+const save = { found: [], best: 0, lost: 0, mine: [], pov: false, snd: true, teth: true, inv: false, fovPov: 0, fovOut: 0, full: false, side: false, oil: false, deep: 0, plain: false }; // fovPov and fovOut: degrees added to the normal field of view
 try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* no storage here: progress lasts until you close the page */ }
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* same */ } };
 const inp = { f: 0, t: 0, u: 0, lx: 0, ly: 0, boost: false, keys: new Set(), stick: null, look: null, tap: 0 }, game = { on: false, map: false, bare: false, still: 0, peek: '' };
@@ -2231,7 +2258,7 @@ function bindControls() {
   const hold = (id, on, off) => { const b = $(id), dn = e => { e.preventDefault(); b.classList.add('held'); on(); }, up = () => { b.classList.remove('held'); off(); }; b.addEventListener('pointerdown', dn); for (const e of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(e, up); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') dn(e); }); b.addEventListener('keyup', up); };
   hold('bUp', () => inp.bu = 1, () => inp.bu = 0); hold('bDown', () => inp.bd = 1, () => inp.bd = 0); hold('bBoost', () => inp.bb = true, () => inp.bb = false);
   $('bView').onclick = () => setPov(!save.pov); $('bLamp').onclick = () => setLamp(!drone.lamp, true); $('bMap').onclick = () => openMap(true); $('mapClose').onclick = () => openMap(false); $('go').onclick = () => begin(game.spot); $('goNew').onclick = () => begin(); $('dNew').onclick = () => revive(PLACES[0]); $('dNear').onclick = () => revive(hull.at || PLACES[0]);
-  const sw = (id, k, f) => { const b = $(id), s = () => b.setAttribute('aria-pressed', String(save[k])); s(); b.onclick = () => { save[k] = !save[k]; store(); s(); f?.(save[k]); }; }; sw('oSnd', 'snd', v => { sfx.start(); sfx.set(v); }); sw('oTeth', 'teth', v => { tether.on = v; if (v) resetTether(); }); sw('oInv', 'inv'); $('oBare').onclick = () => { openMap(false); bare(true); }; $('oQuit').onclick = () => { trial.on = false; trial.i = 0; openMap(false); };
+  const sw = (id, k, f) => { const b = $(id), s = () => b.setAttribute('aria-pressed', String(save[k])); s(); b.onclick = () => { save[k] = !save[k]; store(); s(); f?.(save[k]); }; }; sw('oSnd', 'snd', v => { sfx.start(); sfx.set(v); }); sw('oTeth', 'teth', v => { tether.on = v; if (v) resetTether(); }); sw('oInv', 'inv'); sw('oPlain', 'plain', v => { if (v) plainCausOn('setting'); else plainCausOff(); }); if (plainCaus.on && !save.plain) $('oPlain').hidden = true; $('oBare').onclick = () => { openMap(false); bare(true); }; $('oQuit').onclick = () => { trial.on = false; trial.i = 0; openMap(false); };
   bindFov(); bindFull(); for (const id of ['goSide', 'oSide']) $(id).onclick = () => { save.side = !turn.on; store(); turn.set(save.side); camS.snap = true; showFov(); };
   $('oReset').onclick = () => { const b = $('oReset'); if (b.dataset.sure) { save.found = []; save.best = 0; save.lost = 0; save.mine = []; save.oil = false; save.deep = 0; store(); delete b.dataset.sure; b.textContent = 'Start over'; fillMap(); $('count').textContent = `0 / ${total()}`; } else { b.dataset.sure = 1; b.textContent = 'Tap again to clear'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Start over'; }, 3000); } };
   addEventListener('keydown', e => { if (e.repeat || e.metaKey || e.ctrlKey) return; const k = e.key.toLowerCase(); inp.keys.add(k); document.body.classList.add('keys'); if (!game.on) return; if (k === 'v') setPov(!save.pov); if (k === 'l') setLamp(!drone.lamp, true); if (k === 'm') openMap(!game.map); if (k === 'escape') { if (game.map) openMap(false); if (game.bare) bare(false); } if (k === 'h') bare(!game.bare); if (k === 'x') inp.level = true; if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k) && !game.map) e.preventDefault(); });
@@ -2273,7 +2300,7 @@ function fillMap() {
   for (const q of PLACES) { const f = save.found.includes(q.id), b = document.createElement('button'); b.className = 'pin' + (f ? ' found' : ''); b.style.left = pct(q.p.x); b.style.top = pct(q.p.z); b.setAttribute('aria-label', f ? q.name : 'Not found yet'); b.textContent = f ? '' : '?'; b.onclick = () => pick(q); pins.append(b); q.pin = b; if (!f) continue; const li = document.createElement('li'), lb = document.createElement('button'); lb.textContent = q.name; lb.onclick = () => { pick(q); $('mapBox').scrollIntoView({ block: 'nearest' }); }; li.append(lb); list.append(li); }
   for (const [id, name] of ANIMALS) { if (!save.found.includes(id)) continue; const li = document.createElement('li'); li.textContent = name; an.append(li); }
   const me = document.createElement('i'); me.id = 'me'; me.style.left = pct(drone.p.x); me.style.top = pct(drone.p.z); me.style.transform = `translate(-50%,-50%) rotate(${-drone.yaw}rad)`; pins.append(me);
-  const np = PLACES.filter(q => save.found.includes(q.id)).length, na = save.found.length - np; $('hP').textContent = `Places, ${np} of ${PLACES.length}`; $('hA').textContent = `Animals, ${na} of ${ANIMALS.length}`; $('nA').hidden = na > 0; $('nP').hidden = np > 0; $('oQuit').hidden = !trial.on; $('lostT').textContent = save.lost ? `Drones lost: ${save.lost}` : ''; drawMinePlan(); drawAbyssPlan(); $('bestT').textContent = save.best ? `Best time through the rings: ${fmt(save.best)}` : 'The yellow ring next to the pier starts a time trial.';
+  const np = PLACES.filter(q => save.found.includes(q.id)).length, na = save.found.length - np; $('hP').textContent = `Places, ${np} of ${PLACES.length}`; $('hA').textContent = `Animals, ${na} of ${ANIMALS.length}`; $('nA').hidden = na > 0; $('nP').hidden = np > 0; $('gfx').textContent = gfxText(); $('oQuit').hidden = !trial.on; $('lostT').textContent = save.lost ? `Drones lost: ${save.lost}` : ''; drawMinePlan(); drawAbyssPlan(); $('bestT').textContent = save.best ? `Best time through the rings: ${fmt(save.best)}` : 'The yellow ring next to the pier starts a time trial.';
   picked = null; $('info').innerHTML = ''; const p = document.createElement('p'); p.textContent = save.found.length < 2 ? 'Question marks are things you haven\'t found yet. You can jump to any place you have already been to.' : 'Tap a place to read about it or to go back there.'; $('info').append(p);
 }
 // The plan of the mine only shows drifts you have been in
@@ -2443,7 +2470,7 @@ function hud(dt, v) { hudT -= dt; if (toastT > 0) { toastT -= dt; if (toastT <= 
 
 // ---------- Keeping it smooth: lower the resolution only when that really helps ----------
 const pace = { a: [], goal: 21, last: 0, fails: 0, hold: 0 };
-function tune(ms) { pace.a.push(ms); if (pace.a.length < 50) return; const s = pace.a.sort((a, b) => a - b), m = s[25]; pace.a = []; if (pace.hold > 0) { pace.hold--; return; }
+function tune(ms) { pace.a.push(ms); if (pace.a.length < 50) return; const s = pace.a.sort((a, b) => a - b), m = s[25]; pace.a = []; pace.m = m; if (pace.hold > 0) { pace.hold--; return; }
   if (pace.last) { if (m > pace.last * .94) { if (++pace.fails >= 2) { pace.goal = m * 1.12; view.scale = Math.min(1, view.scale / .74); pace.last = 0; pace.fails = 0; pace.hold = 4; return; } } else pace.fails = 0; }
   if (m > pace.goal && view.scale > .52) { pace.last = m; view.scale = Math.max(.5, view.scale * .86); pace.hold = 1; } else { if (m > pace.goal) view.low = true; pace.last = 0; } }
 
@@ -2456,7 +2483,7 @@ function begin(spot) { sfx.start(); sfx.set(save.snd); if (game.on) return; if (
 function hint() { if (save.found.length > 2) return; const touch = matchMedia('(pointer: coarse)').matches; toast('Controls', touch ? 'Left thumb swims and turns. Drag on the right to tilt and look around. Double tap there to level out.' : 'W A S D to swim and turn, drag or arrow keys to tilt, space and C for up and down, shift for boost.'); toastT = 9; }
 
 async function boot(prev) {
-  const bar = $('bar'), say = $('say'), rest = () => new Promise(r => setTimeout(r, 0)), jobs = [['Mixing the water', () => makeLayers(512)], ['Shaping the sea floor', buildLand], ['Shaping the sea floor', meshLand], ['Dropping rocks', buildRocks], ['Fixing the pier', buildPier], ['Sinking the cargo ship', () => { shipM = buildWreck(); }], ['Sinking the ocean liner', buildLiner], ['Sinking the plane', buildPlane], ['Building the temple', buildTemple], ['Flooding the mine', buildMine], ['Going down the abyss', buildAbyss], ['Leaving the lights on in the lab', () => { buildLab(); buildNavalMines(); subM = buildSub(); }], ['Digging the trench', buildTrench], ['Growing corals and kelp', buildPlants], ['Planting trees on the coast', () => { buildAbove(); buildDens(); }], ['Putting it all together', () => { game.tris = bakeCells(); finishBuild(); }], ['Adding fish', () => { buildLife(); buildJelly(); }], ['Assembling the CPS 5', () => { buildDrone(); buildTether(); dressLiner(); }], ['Last checks', () => { setPlaces(); buildGates(); scene.add(surf); buildSea(); glassUp(); drawMap(); }]]; 
+  const bar = $('bar'), say = $('say'), rest = () => new Promise(r => setTimeout(r, 0)), jobs = [['Mixing the water', () => makeLayers(512)], ['Bending the sunlight', () => { save.plain ? plainCausOn('setting') : checkCaus(); }], ['Shaping the sea floor', buildLand], ['Shaping the sea floor', meshLand], ['Dropping rocks', buildRocks], ['Fixing the pier', buildPier], ['Sinking the cargo ship', () => { shipM = buildWreck(); }], ['Sinking the ocean liner', buildLiner], ['Sinking the plane', buildPlane], ['Building the temple', buildTemple], ['Flooding the mine', buildMine], ['Going down the abyss', buildAbyss], ['Leaving the lights on in the lab', () => { buildLab(); buildNavalMines(); subM = buildSub(); }], ['Digging the trench', buildTrench], ['Growing corals and kelp', buildPlants], ['Planting trees on the coast', () => { buildAbove(); buildDens(); }], ['Putting it all together', () => { game.tris = bakeCells(); finishBuild(); }], ['Adding fish', () => { buildLife(); buildJelly(); }], ['Assembling the CPS 5', () => { buildDrone(); buildTether(); dressLiner(); }], ['Last checks', () => { setPlaces(); buildGates(); scene.add(surf); buildSea(); glassUp(); drawMap(); }]]; 
   try { await Promise.race([document.fonts.load('700 92px Barlow'), new Promise(r => setTimeout(r, 1500))]); } catch { /* the drone's lettering falls back to another font */ }
   for (let k = 0; k < jobs.length; k++) { say.textContent = jobs[k][0]; bar.style.transform = `scaleX(${.15 + .75 * k / jobs.length})`; await rest(); const t0 = performance.now(); jobs[k][1](); (game.log ??= []).push([jobs[k][0], Math.round(performance.now() - t0), putN]); }
   say.textContent = 'Warming up the graphics'; bar.style.transform = 'scaleX(.92)'; await rest();
